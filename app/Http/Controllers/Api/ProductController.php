@@ -3,29 +3,31 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
-    // Lấy danh sách sản phẩm kèm danh mục
+    // Lấy danh sách sản phẩm đang bán kèm danh mục
     public function getProducts()
     {
-        $products = Product::with('category')->latest()->get();
+        $products = Product::with('category')
+            ->where('is_active', true)
+            ->latest()
+            ->get();
+
         return response()->json([
             'success' => true,
-            'data' => $products
+            'data' => $products,
         ], 200);
     }
 
     // Lấy danh sách danh mục
     public function getCategories()
     {
-        $categories = Category::all();
         return response()->json([
             'success' => true,
-            'data' => $categories
+            'data' => Category::orderBy('name')->get(),
         ], 200);
     }
 }

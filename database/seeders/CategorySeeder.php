@@ -2,20 +2,23 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Category;
+use Illuminate\Database\Seeder;
+
 class CategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-      Category::insert([
-            ['name' => 'Áo Thun', 'slug' => 'ao-thun'],
-            ['name' => 'Quần Jean', 'slug' => 'quan-jean'],
-            ['name' => 'Giày Sneaker', 'slug' => 'giay-sneaker'],
-        ]);
+        $categories = [
+            'ao-thun'      => 'Áo Thun',
+            'quan-jean'    => 'Quần Jean',
+            'giay-sneaker' => 'Giày Sneaker',
+            'ao-khoac'     => 'Áo Khoác',
+            'phu-kien'     => 'Phụ Kiện',
+        ];
+
+        foreach ($categories as $slug => $name) {
+            Category::updateOrCreate(['slug' => $slug], ['name' => $name]);
+        }
     }
 }
