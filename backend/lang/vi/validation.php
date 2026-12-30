@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'required' => 'Trường :attribute là bắt buộc.',
+    'string' => 'Trường :attribute phải là chuỗi ký tự.',
+    'email' => 'Trường :attribute phải là địa chỉ email hợp lệ.',
+    'unique' => ':attribute này đã được sử dụng.',
+    'confirmed' => 'Xác nhận :attribute không khớp.',
+    'different' => 'Trường :attribute và :other phải khác nhau.',
+    'digits' => 'Trường :attribute phải gồm đúng :digits chữ số.',
+    'boolean' => 'Trường :attribute phải là đúng hoặc sai.',
+    'numeric' => 'Trường :attribute phải là một số.',
+    'image' => 'Trường :attribute phải là tệp hình ảnh.',
+    'mimes' => 'Trường :attribute phải có định dạng: :values.',
+    'in' => 'Giá trị đã chọn cho :attribute không hợp lệ.',
+    'exists' => 'Giá trị đã chọn cho :attribute không tồn tại hoặc không hoạt động.',
+    'date_format' => 'Trường :attribute không đúng định dạng :format.',
+    'min' => [
+        'numeric' => 'Trường :attribute phải lớn hơn hoặc bằng :min.',
+        'file' => 'Dung lượng :attribute tối thiểu là :min KB.',
+        'string' => 'Trường :attribute phải có ít nhất :min ký tự.',
+    ],
+    'max' => [
+        'numeric' => 'Trường :attribute không được lớn hơn :max.',
+        'file' => 'Dung lượng :attribute không được vượt quá :max KB.',
+        'string' => 'Trường :attribute không được vượt quá :max ký tự.',
+    ],
+    'password' => [
+        'letters' => 'Trường :attribute phải chứa ít nhất một chữ cái.',
+        'mixed' => 'Trường :attribute phải chứa cả chữ hoa và chữ thường.',
+        'numbers' => 'Trường :attribute phải chứa ít nhất một chữ số.',
+        'symbols' => 'Trường :attribute phải chứa ít nhất một ký tự đặc biệt.',
+    ],
+    'attributes' => [
+        'username' => 'tên đăng nhập',
+        'email' => 'email',
+        'password' => 'mật khẩu',
+        'current_password' => 'mật khẩu hiện tại',
+        'full_name' => 'họ và tên',
+        'phone' => 'số điện thoại',
+        'avatar' => 'ảnh đại diện',
+        'code' => 'mã xác nhận',
+        'language' => 'ngôn ngữ',
+        'theme_mode' => 'chế độ giao diện',
+        'primary_currency_code' => 'tiền tệ chính',
+    ],
+];

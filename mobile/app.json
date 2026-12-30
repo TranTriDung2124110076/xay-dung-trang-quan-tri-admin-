@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "SmartExpense - Quản Lý Chi Tiêu",
+    "slug": "smart-expense-trantridung",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "smartexpense",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "vn.edu.student.trantridung.smartexpense"
+    },
+    "android": {
+      "package": "vn.edu.student.trantridung.smartexpense",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ứng dụng cần quyền truy cập thư viện ảnh để đính kèm ảnh hóa đơn và cập nhật ảnh đại diện.",
+          "cameraPermission": "Ứng dụng cần quyền sử dụng máy ảnh để chụp ảnh hóa đơn chi tiêu."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1565C0"
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

@@ -1,0 +1,104 @@
+services:
+  # 1. Cơ sở dữ liệu MySQL 8.0 (dữ liệu bền vững qua volume, tránh xung đột port 3306 của XAMPP bằng 3307)
+  mysql:
+    image: mysql:8.0
+    container_name: smartexpense_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: smart_expense_db
+      MYSQL_ROOT_PASSWORD: secret
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "3307:3306"
+    volumes:
+      - smartexpense_mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - smartexpense_net
+
+  # 2. phpMyAdmin quản lý trực quan MySQL tại http://localhost:8082
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: smartexpense_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: secret
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8082:80"
+    networks:
+      - smartexpense_net
+
+  # 3. Backend Laravel 12 REST API (/api/v1/*) + Website Quản trị Admin (/admin)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartexpense_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_NAME: "SmartExpense - Quản Lý Chi Tiêu Thông Minh"
+      APP_KEY: base64:3q69qUt80d2rJxGFnTtdmLdXHqRkkJJ80czyMHrCHhY=
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      APP_TIMEZONE: Asia/Ho_Chi_Minh
+      APP_LOCALE: vi
+      APP_FALLBACK_LOCALE: en
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: smart_expense_db
+      DB_USERNAME: root
+      DB_PASSWORD: secret
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+    ports:
+      - "8000:8000"
+    volumes:
+      - smartexpense_storage:/var/www/html/storage/app/public
+    networks:
+      - smartexpense_net
+
+  # 4. Trang Người dùng SmartExpense (Expo Web build tĩnh phục vụ bởi Nginx)
+  frontend:
+    build:
+      context: ./mobile
+      dockerfile: Dockerfile
+      args:
+        EXPO_PUBLIC_API_URL: http://localhost:8000/api/v1
+    container_name: smartexpense_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8081:8081"
+    networks:
+      - smartexpense_net
+
+volumes:
+  smartexpense_mysql_data:
+    driver: local
+  smartexpense_storage:
+    driver: local
+
+networks:
+  smartexpense_net:
+    driver: bridge

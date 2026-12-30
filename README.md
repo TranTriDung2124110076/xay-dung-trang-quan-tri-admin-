@@ -1,59 +1,71 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Finora - Quản lý chi tiêu cá nhân
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ứng dụng gồm hai phần độc lập:
 
-## About Laravel
+- `mobile/`: ứng dụng Expo / React Native.
+- `backend/`: Laravel 12 REST API và trang quản trị tài chính.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Laravel cũ ở thư mục gốc đã được loại khỏi luồng chạy. Cơ sở dữ liệu SQLite và các tệp tải lên cũ được giữ lại, không bị xóa.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Chạy backend
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Mở terminal:
 
-## Learning Laravel
+```powershell
+cd backend
+php artisan serve --host=0.0.0.0 --port=8000
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+API có tiền tố `/api/v1`; kiểm tra nhanh tại `http://127.0.0.1:8000/api/v1/currencies`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Chạy ứng dụng mobile
 
-## Laravel Sponsors
+Mở terminal thứ hai:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+cd mobile
+npm install
+npm run start
+```
 
-### Premium Partners
+Expo Go tự dò địa chỉ LAN của máy chạy Metro; Android Emulator dùng `10.0.2.2`. Để chỉ định API thủ công, tạo `mobile/.env`:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```dotenv
+EXPO_PUBLIC_API_URL=http://<IP_MAY_CHAY_BACKEND>:8000/api/v1
+```
 
-## Contributing
+Trên web local, ứng dụng mặc định gọi API cùng hostname ở cổng `8000`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Chạy bằng Docker
 
-## Code of Conduct
+Cần cài đặt [Docker Desktop](https://www.docker.com/products/docker-desktop/) và bật sẵn. Tại thư mục gốc của dự án, chạy:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+docker compose up --build -d
+```
 
-## Security Vulnerabilities
+Sau khi khởi động xong:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Ứng dụng Web (Expo):** `http://localhost:8081`
+- **Backend Laravel API & Admin:** `http://localhost:8000` (API: `http://localhost:8000/api/v1/currencies`)
+- **MySQL 8.0:** cổng `3307` (user `smart_expense`, password `smart_expense_password`, DB `smart_expense_db`)
 
-## License
+Backend trong Docker sẽ tự động chạy `migrate` và `db:seed` dữ liệu mẫu (tài khoản user `trantridung@student.edu.vn` / `User@123456`, admin `admin@smartexpense.vn` / `Admin@123456`).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Dừng toàn bộ container:
+
+```powershell
+docker compose down
+```
+
+*(Nếu muốn chạy điện thoại thật Android/iOS bằng Expo Go kết nối tới Backend Docker, chỉ cần giữ `docker compose up -d` rồi chạy `npx.cmd expo start -c --lan` ở thư mục `mobile/`.)*
+
+## Kiểm tra
+
+```powershell
+cd backend
+php artisan test
+
+cd ..\mobile
+npm run typecheck
+```
